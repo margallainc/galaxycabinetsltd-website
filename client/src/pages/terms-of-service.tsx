@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useSeo } from "@/lib/seo";
 import { motion } from "framer-motion";
 import { FileText } from "lucide-react";
 
@@ -7,7 +8,7 @@ const LAST_UPDATED = "March 8, 2025";
 const sections = [
     {
         title: "1. Acceptance of Terms",
-        content: `By accessing and using the Galaxy Kitchen Cabinets Ltd. website (the "Site"), you accept and agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our Site.`,
+        content: `By accessing and using the Galaxy Cabinets Ltd. website (the "Site"), you accept and agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not use our Site.`,
     },
     {
         title: "2. Use of the Site",
@@ -15,15 +16,15 @@ const sections = [
     },
     {
         title: "3. Intellectual Property",
-        content: `All content on this Site, including but not limited to text, photographs, graphics, logos, and images, is the property of Galaxy Kitchen Cabinets Ltd. or its content suppliers and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works from any content on this Site without our express written permission.`,
+        content: `All content on this Site, including but not limited to text, photographs, graphics, logos, and images, is the property of Galaxy Cabinets Ltd. or its content suppliers and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works from any content on this Site without our express written permission.`,
     },
     {
         title: "4. Disclaimer of Warranties",
-        content: `This Site and its content are provided on an "as is" and "as available" basis without any warranties of any kind, either express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, or non-infringement. Galaxy Kitchen Cabinets Ltd. does not warrant that the Site will be uninterrupted, error-free, or free of viruses or other harmful components.`,
+        content: `This Site and its content are provided on an "as is" and "as available" basis without any warranties of any kind, either express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, or non-infringement. Galaxy Cabinets Ltd. does not warrant that the Site will be uninterrupted, error-free, or free of viruses or other harmful components.`,
     },
     {
         title: "5. Limitation of Liability",
-        content: `To the fullest extent permitted by law, Galaxy Kitchen Cabinets Ltd. shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of, or inability to use, the Site or its content. Our total liability for any claim related to the Site shall not exceed the amount you paid, if any, to access the Site.`,
+        content: `To the fullest extent permitted by law, Galaxy Cabinets Ltd. shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of, or inability to use, the Site or its content. Our total liability for any claim related to the Site shall not exceed the amount you paid, if any, to access the Site.`,
     },
     {
         title: "6. Third-Party Links and Advertising",
@@ -47,13 +48,14 @@ const sections = [
     },
     {
         title: "11. Contact Us",
-        content: `If you have any questions about these Terms of Service, please contact us at:\n\nGalaxy Kitchen Cabinets Ltd.\nPhone: +1 (587) 703-1010\nEmail: info@galaxycabinetsltd.com`,
+        content: `If you have any questions about these Terms of Service, please contact us at:\n\nGalaxy Cabinets Ltd.\nPhone: +1 (587) 703-1010\nEmail: info@galaxycabinetsltd.com`,
     },
 ];
 
 export default function TermsOfServicePage() {
+    useSeo("/terms-of-service");
     return (
-        <div data-testid="page-tos" className="bg-aurora min-h-dvh">
+        <div data-testid="page-tos" className="bg-aurora min-h-dvh overflow-x-clip break-words">
             <header className="container-pad pt-6">
                 <nav
                     data-testid="nav-tos"
@@ -68,7 +70,7 @@ export default function TermsOfServicePage() {
                             <span className="font-serif text-lg tracking-tight">G</span>
                         </span>
                         <div className="leading-tight">
-                            <div className="text-sm font-semibold">Galaxy Kitchen Cabinets</div>
+                            <div className="text-sm font-semibold">Galaxy Cabinets</div>
                             <div className="text-xs text-muted-foreground">Ltd.</div>
                         </div>
                     </Link>
@@ -131,7 +133,7 @@ export default function TermsOfServicePage() {
 
                     <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
                         Please read these Terms of Service carefully before using the Galaxy
-                        Kitchen Cabinets Ltd. website. These terms govern your access to and
+                        Cabinets Ltd. website. These terms govern your access to and
                         use of our Site.
                     </p>
 
@@ -159,7 +161,7 @@ export default function TermsOfServicePage() {
                     <div className="flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
                         <div>
                             <div className="text-sm font-semibold">
-                                Galaxy Kitchen Cabinets Ltd.
+                                Galaxy Cabinets Ltd.
                             </div>
                             <div className="mt-1 text-xs text-muted-foreground">
                                 Cabinets • Countertops • Custom Closets • TV Consoles

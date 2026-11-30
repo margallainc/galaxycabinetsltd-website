@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useSeo } from "@/lib/seo";
 import { motion } from "framer-motion";
 import { Shield } from "lucide-react";
 
@@ -51,13 +52,14 @@ const sections = [
     },
     {
         title: "12. Contact Us",
-        content: `If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us at:\n\nGalaxy Kitchen Cabinets Ltd.\nPhone: +1 (587) 703-1010\nEmail: info@galaxycabinetsltd.com`,
+        content: `If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us at:\n\nGalaxy Cabinets Ltd.\nPhone: +1 (587) 703-1010\nEmail: info@galaxycabinetsltd.com`,
     },
 ];
 
 export default function PrivacyPolicyPage() {
+    useSeo("/privacy-policy");
     return (
-        <div data-testid="page-privacy" className="bg-aurora min-h-dvh">
+        <div data-testid="page-privacy" className="bg-aurora min-h-dvh overflow-x-clip break-words">
             <header className="container-pad pt-6">
                 <nav
                     data-testid="nav-privacy"
@@ -72,7 +74,7 @@ export default function PrivacyPolicyPage() {
                             <span className="font-serif text-lg tracking-tight">G</span>
                         </span>
                         <div className="leading-tight">
-                            <div className="text-sm font-semibold">Galaxy Kitchen Cabinets</div>
+                            <div className="text-sm font-semibold">Galaxy Cabinets</div>
                             <div className="text-xs text-muted-foreground">Ltd.</div>
                         </div>
                     </Link>
@@ -134,7 +136,7 @@ export default function PrivacyPolicyPage() {
                     </p>
 
                     <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                        Galaxy Kitchen Cabinets Ltd. ("we," "us," or "our") is committed to
+                        Galaxy Cabinets Ltd. ("we," "us," or "our") is committed to
                         protecting your privacy. This Privacy Policy explains how we
                         collect, use, disclose, and safeguard your information when you
                         visit our website. Please read this policy carefully.
@@ -164,7 +166,7 @@ export default function PrivacyPolicyPage() {
                     <div className="flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center">
                         <div>
                             <div className="text-sm font-semibold">
-                                Galaxy Kitchen Cabinets Ltd.
+                                Galaxy Cabinets Ltd.
                             </div>
                             <div className="mt-1 text-xs text-muted-foreground">
                                 Cabinets • Countertops • Custom Closets • TV Consoles

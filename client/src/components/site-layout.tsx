@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
+import { useSeo } from "@/lib/seo";
 
 export const PHONE_DISPLAY = "+1 (587) 703-1010";
 export const PHONE_HREF = "tel:+15877031010";
@@ -45,8 +46,10 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
         <Link href="/" className="flex items-center gap-3" data-testid="link-brand">
           <img
-            src="/favicon.png"
-            alt="Galaxy Kitchen Cabinets Ltd. logo"
+            src="/logo-128.webp"
+            width={48}
+            height={48}
+            alt="Galaxy Cabinets Ltd. logo"
             className="h-12 w-12 rounded-full object-cover"
             style={{ objectPosition: "center" }}
             data-testid="img-logo"
@@ -130,6 +133,8 @@ export function SiteFooter() {
 }
 
 export function SiteLayout({ children, testId }: { children: React.ReactNode; testId: string }) {
+  const [location] = useLocation();
+  useSeo(location);
   return (
     <div className="gx min-h-dvh" data-testid={testId}>
       <SiteHeader />

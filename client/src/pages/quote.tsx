@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SiteLayout, PHONE_DISPLAY, PHONE_HREF } from "@/components/site-layout";
-import heroImage from "@/assets/images/countertops.png";
+import heroImage from "@/assets/images/countertops.webp";
 
 const TYPES = ["Kitchen Cabinets", "Bathroom Vanities", "Closet Organizers", "Custom Cabinetry", "Countertops", "TV Console Builds"] as const;
 const SOURCES = ["Google search", "Referral", "Social media", "Drove by a project", "Other"] as const;
@@ -82,7 +82,7 @@ export default function QuotePage() {
             </div>
             <div>
               <label className="block text-xs text-black/70">Project Type</label>
-              <select className={field} data-testid="select-type" {...form.register("type")}>
+              <select aria-label="Project type" className={field} data-testid="select-type" {...form.register("type")}>
                 {TYPES.map((t) => <option key={t}>{t}</option>)}
               </select>
             </div>
@@ -96,7 +96,7 @@ export default function QuotePage() {
             </div>
             <div className="sm:col-span-2">
               <label className="block text-sm">How did you hear about us?</label>
-              <select className={field} data-testid="select-source" {...form.register("source")}>
+              <select aria-label="How did you hear about us?" className={field} data-testid="select-source" {...form.register("source")}>
                 <option value="">Please select</option>
                 {SOURCES.map((s) => <option key={s}>{s}</option>)}
               </select>

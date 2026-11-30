@@ -1,6 +1,6 @@
 import { ArrowRight, Phone, Hammer, Ruler, Wrench, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
-import heroImage from "@/assets/images/countertops.png";
+import heroImage from "@/assets/images/countertops.webp";
 import { GoldButton, PHONE_DISPLAY, PHONE_HREF, SiteLayout } from "@/components/site-layout";
 
 const FACTS = [
@@ -28,7 +28,7 @@ export default function HomePage() {
                 Renovations that feel custom, because they are.
               </p>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80" data-testid="text-hero-subtitle">
-                Calgary homeowners trust Galaxy Kitchen Cabinets Ltd. for clean installs and thoughtful
+                Calgary homeowners trust Galaxy Cabinets Ltd. for clean installs and thoughtful
                 craftsmanship. We specialize in kitchen cabinet renovations, quartz and granite countertops,
                 custom closets, and TV console builds, right here in Calgary, AB.
               </p>
@@ -58,6 +58,9 @@ export default function HomePage() {
                   src={heroImage}
                   alt="Kitchen with custom cabinetry and quartz countertops"
                   className="h-full w-full object-cover"
+                  fetchPriority="high"
+                  width={1200}
+                  height={900}
                   data-testid="img-hero"
                 />
               </div>
@@ -76,6 +79,27 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="bg-[#0f0f0f]" data-testid="section-services-links">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+            <h2 className="gx-heading text-2xl font-semibold sm:text-3xl">
+              Cabinet and renovation services in <span className="text-[var(--gx-gold)]">Calgary</span>
+            </h2>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {["Kitchen Cabinets", "Bathroom Vanities", "Closet Organizers", "Custom Cabinetry", "Countertops", "TV Console Builds"].map((n) => (
+                <li key={n}>
+                  <Link href="/services" className="flex items-center justify-between rounded-sm border border-white/15 px-4 py-3 text-sm hover:border-[var(--gx-gold)] hover:text-[var(--gx-gold)]">
+                    {n} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-white/70">
+              See recent work in our <Link href="/portfolio" className="text-[var(--gx-gold)] underline">portfolio</Link> or{" "}
+              <Link href="/quote" className="text-[var(--gx-gold)] underline">request a quote</Link>.
+            </p>
           </div>
         </section>
 

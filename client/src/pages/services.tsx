@@ -1,10 +1,10 @@
 import { ArrowRight, Phone } from "lucide-react";
 import { GoldButton, PHONE_DISPLAY, SiteLayout } from "@/components/site-layout";
-import imgKitchen from "@/assets/images/kitchen_cabinets.png";
-import imgClosets from "@/assets/images/closets.png";
-import imgConsole from "@/assets/images/console.png";
-import imgCounter from "@/assets/images/countertops.png";
-import imgBar from "@/assets/images/bar.png";
+import imgKitchen from "@/assets/images/kitchen_cabinets.webp";
+import imgClosets from "@/assets/images/closets.webp";
+import imgConsole from "@/assets/images/console.webp";
+import imgCounter from "@/assets/images/countertops.webp";
+import imgBar from "@/assets/images/bar.webp";
 
 const SERVICES = [
   { title: "Kitchen Cabinets", image: imgKitchen, desc: "Custom kitchen cabinets designed for style, function, and everyday living.", bullets: ["Custom design", "Quality materials", "Expert installation"] },

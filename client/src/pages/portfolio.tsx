@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site-layout";
 
-import imgBar from "@/assets/images/bar.png";
-import imgClosets from "@/assets/images/closets.png";
-import imgConsole from "@/assets/images/console.png";
-import imgCountertops from "@/assets/images/countertops.png";
-import imgFamilyRoom from "@/assets/images/family_roon.png";
-import imgKitchenCabinets from "@/assets/images/kitchen_cabinets.png";
-import imgHero from "@/assets/images/galaxy-hero-kitchen.png";
+import imgBar from "@/assets/images/bar.webp";
+import imgClosets from "@/assets/images/closets.webp";
+import imgConsole from "@/assets/images/console.webp";
+import imgCountertops from "@/assets/images/countertops.webp";
+import imgFamilyRoom from "@/assets/images/family_roon.webp";
+import imgKitchenCabinets from "@/assets/images/kitchen_cabinets.webp";
+import imgHero from "@/assets/images/galaxy-hero-kitchen.webp";
 
 const FILTERS = [
   "All Projects",

@@ -1,10 +1,12 @@
 import { Link } from "wouter";
+import { useSeo } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
+  useSeo("/404", { title: "Page not found | Galaxy Cabinets Ltd.", noindex: true });
   return (
-    <div data-testid="page-not-found" className="bg-aurora min-h-dvh">
+    <div data-testid="page-not-found" className="bg-aurora min-h-dvh overflow-x-clip break-words">
       <div className="container-pad py-16">
         <div className="mx-auto max-w-xl rounded-3xl border bg-card/60 p-8 shadow-[var(--shadow-lg)] backdrop-blur">
           <div
