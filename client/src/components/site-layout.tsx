@@ -1,0 +1,136 @@
+import { Link, useLocation } from "wouter";
+import { Menu, Phone, X } from "lucide-react";
+import { useState } from "react";
+
+export const PHONE_DISPLAY = "+1 (587) 703-1010";
+export const PHONE_HREF = "tel:+15877031010";
+
+const NAV = [
+  { href: "/", label: "Home" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/services", label: "Services" },
+  { href: "/quote", label: "Quote" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export function GoldButton({
+  href,
+  children,
+  className = "",
+  testId,
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  testId?: string;
+}) {
+  const external = href.startsWith("tel:") || href.startsWith("mailto:");
+  const cls = `gx-gold-btn inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm uppercase ${className}`;
+  return external ? (
+    <a href={href} className={cls} data-testid={testId}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={cls} data-testid={testId}>
+      {children}
+    </Link>
+  );
+}
+
+export function SiteHeader() {
+  const [location] = useLocation();
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="relative z-20 bg-black" data-testid="site-header">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
+        <Link href="/" className="flex items-center gap-3" data-testid="link-brand">
+          <span className="grid h-11 w-11 place-items-center rounded-lg border-2 border-[var(--gx-gold)] text-2xl font-bold text-[var(--gx-gold)] gx-heading">
+            G
+          </span>
+          <span className="leading-none">
+            <span className="gx-heading block text-2xl font-semibold tracking-wide text-[var(--gx-gold)]">
+              GALAXY
+            </span>
+            <span className="block text-[10px] tracking-[0.25em] text-white">CABINETS LTD.</span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-8 lg:flex" data-testid="nav-main">
+          {NAV.map((n) => {
+            const active = location === n.href;
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                data-testid={`link-nav-${n.label.toLowerCase()}`}
+                className={`border-b-2 py-1 text-sm font-medium uppercase tracking-wide ${
+                  active
+                    ? "border-[var(--gx-gold)] text-[var(--gx-gold)]"
+                    : "border-transparent text-white hover:text-[var(--gx-gold)]"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <GoldButton href={PHONE_HREF} className="hidden sm:inline-flex" testId="button-header-phone">
+            <Phone className="h-4 w-4" />
+            {PHONE_DISPLAY}
+          </GoldButton>
+          <button
+            aria-label="Menu"
+            className="rounded-md border border-white/20 p-2 lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+            data-testid="button-menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav className="border-t border-white/10 px-4 pb-4 lg:hidden">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              onClick={() => setOpen(false)}
+              className="block py-3 text-sm uppercase tracking-wide text-white"
+            >
+              {n.label}
+            </Link>
+          ))}
+          <a href={PHONE_HREF} className="block py-3 text-sm text-[var(--gx-gold)]">
+            {PHONE_DISPLAY}
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-white/10 bg-black" data-testid="site-footer">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-8 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div>© {new Date().getFullYear()} Galaxy Cabinets Ltd. Calgary, AB.</div>
+        <div className="flex gap-5">
+          <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
+          <Link href="/terms-of-service" className="hover:text-white">Terms of Service</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function SiteLayout({ children, testId }: { children: React.ReactNode; testId: string }) {
+  return (
+    <div className="gx min-h-dvh" data-testid={testId}>
+      <SiteHeader />
+      {children}
+      <SiteFooter />
+    </div>
+  );
+}
