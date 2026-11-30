@@ -1,9 +1,9 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SiteLayout, PHONE_DISPLAY, PHONE_HREF } from "@/components/site-layout";
-import { useToast } from "@/hooks/use-toast";
 import heroImage from "@/assets/images/countertops.png";
 
 const TYPES = ["Kitchen Cabinets", "Bathroom Vanities", "Closet Organizers", "Custom Cabinetry", "Countertops", "TV Console Builds"] as const;
@@ -20,10 +20,9 @@ const schema = z.object({
 });
 type Values = z.infer<typeof schema>;
 
-const field = "w-full rounded-md border border-black/15 bg-white px-3 py-3 text-sm text-black placeholder:text-black/50 focus:border-[#b8860b] focus:outline-none";
+const field = "w-full rounded-sm border border-black/15 bg-white px-3 py-3 text-sm text-black placeholder:text-black/50 focus:border-[#b8860b] focus:outline-none";
 
 export default function QuotePage() {
-  const { toast } = useToast();
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", phone: "", type: "Kitchen Cabinets", address: "", message: "", source: "" },
@@ -31,15 +30,18 @@ export default function QuotePage() {
   });
   const err = form.formState.errors;
 
+  const [preview, setPreview] = useState<Values | null>(null);
+
+  // No submission backend exists yet. Keep the entered data, say so, and offer an email fallback.
   function onSubmit(values: Values) {
-    // Same behavior as the previous contact form: frontend only, no backend yet.
-    console.log("Quote request (not sent):", values);
-    toast({
-      title: "Request captured",
-      description: `Form submission is not connected yet. Please call ${PHONE_DISPLAY} to reach us directly.`,
-    });
-    form.reset();
+    setPreview(values);
   }
+
+  const mailto = preview
+    ? `mailto:info@galaxycabinetsltd.com?subject=${encodeURIComponent("Quote request: " + preview.type)}&body=${encodeURIComponent(
+        `Name: ${preview.name}\nEmail: ${preview.email}\nPhone: ${preview.phone}\nProject type: ${preview.type}\nAddress: ${preview.address ?? ""}\nHeard about us: ${preview.source ?? ""}\n\n${preview.message}`,
+      )}`
+    : "";
 
   return (
     <SiteLayout testId="page-quote">
@@ -99,9 +101,25 @@ export default function QuotePage() {
                 {SOURCES.map((s) => <option key={s}>{s}</option>)}
               </select>
             </div>
-            <button type="submit" className="gx-gold-btn sm:col-span-2 rounded-md py-4 text-sm uppercase" data-testid="button-submit">
+            <button type="submit" className="gx-gold-btn sm:col-span-2 rounded-sm py-4 text-sm uppercase" data-testid="button-submit">
               Send request →
             </button>
+            {preview && (
+              <div
+                role="status"
+                className="rounded-sm border border-[#b8860b] bg-white p-4 text-sm sm:col-span-2"
+                data-testid="notice-preview-only"
+              >
+                <p className="font-semibold">Your request has not been sent yet.</p>
+                <p className="mt-1 text-black/75">
+                  Online submission is not connected on this preview. Your details are kept above. To
+                  send them now, use the email button below, or call {PHONE_DISPLAY}.
+                </p>
+                <a href={mailto} className="gx-gold-btn mt-3 inline-block rounded-sm px-4 py-2 text-xs uppercase" data-testid="link-email-request">
+                  Email this request
+                </a>
+              </div>
+            )}
           </form>
         </section>
       </main>

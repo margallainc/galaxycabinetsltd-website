@@ -23,15 +23,14 @@ type Item = { id: string; title: string; category: Exclude<Filter, "All Projects
 
 // Existing site photos plus placeholders (reused images) until final project photos are supplied.
 const ITEMS: Item[] = [
-  { id: "k1", title: "Two-tone kitchen with waterfall island", category: "Kitchen Renovations", image: imgCountertops },
-  { id: "k2", title: "Warm shaker kitchen refresh", category: "Kitchen Renovations", image: imgKitchenCabinets },
-  { id: "k3", title: "Custom kitchen cabinetry", category: "Kitchen Renovations", image: imgHero },
-  { id: "c1", title: "Cabinet refresh", category: "Cabinet Refreshes", image: imgKitchenCabinets },
-  { id: "t1", title: "Quartz countertop install", category: "Countertops", image: imgCountertops },
-  { id: "cl1", title: "Custom closet doors", category: "Custom Closets", image: imgClosets },
-  { id: "tv1", title: "Feature wall TV console", category: "TV Consoles", image: imgConsole },
-  { id: "tv2", title: "Slat-wall media unit", category: "TV Consoles", image: imgFamilyRoom },
-  { id: "b1", title: "Bar and cabinet run", category: "Cabinet Refreshes", image: imgBar },
+  { id: "k1", title: "Shaker kitchen with stainless appliances", category: "Kitchen Renovations", image: imgKitchenCabinets },
+  { id: "k2", title: "Open shelving kitchen with marble island", category: "Kitchen Renovations", image: imgCountertops },
+  { id: "c1", title: "Slat-wall bar cabinetry", category: "Cabinet Refreshes", image: imgBar },
+  { id: "t1", title: "Marble waterfall countertop", category: "Countertops", image: imgCountertops },
+  { id: "cl1", title: "Built-in closet doors", category: "Custom Closets", image: imgClosets },
+  { id: "tv1", title: "Feature wall with built-in shelving", category: "TV Consoles", image: imgConsole },
+  { id: "tv2", title: "Slat-wall media console", category: "TV Consoles", image: imgFamilyRoom },
+  { id: "tv3", title: "Stone and wood TV wall", category: "TV Consoles", image: imgHero },
 ];
 
 export default function PortfolioPage() {
@@ -68,7 +67,7 @@ export default function PortfolioPage() {
                 key={f}
                 onClick={() => setFilter(f)}
                 data-testid={`button-filter-${f}`}
-                className={`rounded-md px-4 py-2.5 text-xs font-semibold uppercase tracking-wide ${
+                className={`rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-wide ${
                   filter === f ? "gx-gold-btn" : "text-black hover:text-[#b8860b]"
                 }`}
               >
@@ -81,7 +80,7 @@ export default function PortfolioPage() {
             {items.map((i) => (
               <figure
                 key={i.id}
-                className="group relative overflow-hidden rounded-lg bg-black"
+                className="group relative overflow-hidden rounded-sm bg-black"
                 data-testid={`card-project-${i.id}`}
               >
                 <img src={i.image} alt={i.title} loading="lazy" className="h-64 w-full object-cover transition group-hover:scale-105" />

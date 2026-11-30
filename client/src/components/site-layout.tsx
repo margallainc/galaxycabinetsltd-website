@@ -25,7 +25,7 @@ export function GoldButton({
   testId?: string;
 }) {
   const external = href.startsWith("tel:") || href.startsWith("mailto:");
-  const cls = `gx-gold-btn inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm uppercase ${className}`;
+  const cls = `gx-gold-btn inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm uppercase ${className}`;
   return external ? (
     <a href={href} className={cls} data-testid={testId}>
       {children}
@@ -44,9 +44,13 @@ export function SiteHeader() {
     <header className="relative z-20 bg-black" data-testid="site-header">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
         <Link href="/" className="flex items-center gap-3" data-testid="link-brand">
-          <span className="grid h-11 w-11 place-items-center rounded-lg border-2 border-[var(--gx-gold)] text-2xl font-bold text-[var(--gx-gold)] gx-heading">
-            G
-          </span>
+          <img
+            src="/favicon.png"
+            alt="Galaxy Kitchen Cabinets Ltd. logo"
+            className="h-12 w-12 rounded-full object-cover"
+            style={{ objectPosition: "center" }}
+            data-testid="img-logo"
+          />
           <span className="leading-none">
             <span className="gx-heading block text-2xl font-semibold tracking-wide text-[var(--gx-gold)]">
               GALAXY
@@ -76,13 +80,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <GoldButton href={PHONE_HREF} className="hidden sm:inline-flex" testId="button-header-phone">
+          <GoldButton href={PHONE_HREF} className="max-sm:!hidden" testId="button-header-phone">
             <Phone className="h-4 w-4" />
             {PHONE_DISPLAY}
           </GoldButton>
           <button
             aria-label="Menu"
-            className="rounded-md border border-white/20 p-2 lg:hidden"
+            className="rounded-sm border border-white/20 p-2 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             data-testid="button-menu"
           >

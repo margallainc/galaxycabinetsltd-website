@@ -25,12 +25,12 @@ export default function HomePage() {
                 <span className="text-[var(--gx-gold)]">Calgary, AB</span>
               </h1>
               <p className="mt-6 text-lg font-medium" data-testid="text-hero-tagline">
-                Renovations that feel custom—because they are.
+                Renovations that feel custom, because they are.
               </p>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80" data-testid="text-hero-subtitle">
                 Calgary homeowners trust Galaxy Kitchen Cabinets Ltd. for clean installs and thoughtful
                 craftsmanship. We specialize in kitchen cabinet renovations, quartz and granite countertops,
-                custom closets, and TV console builds—right here in Calgary, AB.
+                custom closets, and TV console builds, right here in Calgary, AB.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <GoldButton href="/quote" testId="button-hero-quote">
@@ -39,7 +39,7 @@ export default function HomePage() {
                 <Link
                   href="/portfolio"
                   data-testid="button-hero-portfolio"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm uppercase hover:border-[var(--gx-gold)] hover:text-[var(--gx-gold)]"
+                  className="inline-flex items-center gap-2 rounded-sm border border-white/40 px-5 py-3 text-sm uppercase hover:border-[var(--gx-gold)] hover:text-[var(--gx-gold)]"
                 >
                   Explore portfolio <ArrowRight className="h-4 w-4 text-[var(--gx-gold)]" />
                 </Link>
@@ -52,13 +52,15 @@ export default function HomePage() {
                 <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
               </a>
             </div>
-            <div className="relative min-h-[320px] lg:col-span-6 lg:min-h-[560px]">
-              <img
-                src={heroImage}
-                alt="Custom cabinetry by Galaxy Cabinets"
-                className="gx-clip-hero absolute inset-0 h-full w-full object-cover"
-                data-testid="img-hero"
-              />
+            <div className="gx-clip-hero-gold relative min-h-[320px] bg-[var(--gx-gold)] lg:col-span-6 lg:min-h-[560px]">
+              <div className="gx-clip-hero absolute inset-y-0 left-[5px] right-0">
+                <img
+                  src={heroImage}
+                  alt="Kitchen with custom cabinetry and quartz countertops"
+                  className="h-full w-full object-cover"
+                  data-testid="img-hero"
+                />
+              </div>
             </div>
           </div>
         </section>

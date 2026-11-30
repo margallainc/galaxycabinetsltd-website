@@ -229,4 +229,8 @@
 }
 .gx .gx-gold-btn:hover { filter: brightness(1.08); }
 .gx .gx-heading { font-family: "Fraunces", ui-serif, Georgia, "Times New Roman", serif; }
-.gx-clip-hero { clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%); }
+.gx-clip-hero { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14% 50%); }
+.gx-clip-hero-gold { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14% 50%); }
+@media (max-width: 1023px) {
+  .gx-clip-hero, .gx-clip-hero-gold { clip-path: none; }
+}
