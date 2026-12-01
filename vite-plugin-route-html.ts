@@ -21,7 +21,7 @@ export function routeHtmlPlugin(): Plugin {
       const base = fs.readFileSync(src, "utf-8");
       for (const p of PAGES) {
         if (p.path === "/") continue;
-        const url = SITE_URL + p.path;
+        const url = SITE_URL + p.path + "/";
         let html = base
           .replace(/<title>.*?<\/title>/, `<title>${esc(p.title)}</title>`)
           .replace(/(<meta name="description"\s+content=")[^"]*(")/, `$1${esc(p.description)}$2`)

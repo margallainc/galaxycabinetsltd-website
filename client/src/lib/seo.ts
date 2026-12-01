@@ -60,7 +60,8 @@ export function useSeo(path: string, opts?: { title?: string; noindex?: boolean 
     const page = PAGES.find((p) => p.path === path);
     const title = opts?.title ?? page?.title ?? SITE_NAME;
     const description = page?.description;
-    const url = SITE_URL + (path === "/" ? "/" : path);
+    // The static host 308-redirects /route to /route/, so canonical URLs use the trailing slash.
+    const url = SITE_URL + (path === "/" ? "/" : path + "/");
     document.title = title;
     if (description) {
       setMeta('meta[name="description"]', "content", description);
