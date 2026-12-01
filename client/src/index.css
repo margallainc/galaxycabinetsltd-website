@@ -211,3 +211,26 @@
     pointer-events: none;
   }
 }
+
+/* Galaxy black & gold theme */
+.gx {
+  --gx-gold: #d4a024;
+  --gx-gold-light: #f0c24f;
+  --gx-black: #0a0a0a;
+  --gx-panel: #141414;
+  background: var(--gx-black);
+  color: #f5f1e8;
+}
+.gx .gx-gold-btn {
+  background: linear-gradient(180deg, var(--gx-gold-light), #b8860b);
+  color: #111;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.gx .gx-gold-btn:hover { filter: brightness(1.08); }
+.gx .gx-heading { font-family: "Fraunces", ui-serif, Georgia, "Times New Roman", serif; }
+.gx-clip-hero { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14% 50%); }
+.gx-clip-hero-gold { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14% 50%); }
+@media (max-width: 1023px) {
+  .gx-clip-hero, .gx-clip-hero-gold { clip-path: none; }
+}
