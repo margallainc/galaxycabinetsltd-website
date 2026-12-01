@@ -30,7 +30,7 @@ export const PAGES: PageSeo[] = [
     path: "/quote",
     title: "Request a Cabinet Quote in Calgary | Galaxy Cabinets Ltd.",
     description:
-      "Tell us about your kitchen, closet or countertop project and get a clear, no-obligation quote from Galaxy Cabinets Ltd. in Calgary, AB.",
+      "Call or email Waqas Ali at Galaxy Cabinets Ltd. for a clear, no-obligation quote on kitchen cabinets, closets, countertops and TV consoles in Calgary, AB.",
   },
   {
     path: "/contact",
