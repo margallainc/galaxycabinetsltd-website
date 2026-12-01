@@ -88,9 +88,16 @@ export default function HomePage() {
               Cabinet and renovation services in <span className="text-[var(--gx-gold)]">Calgary</span>
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {["Kitchen Cabinets", "Bathroom Vanities", "Closet Organizers", "Custom Cabinetry", "Countertops", "TV Console Builds"].map((n) => (
+              {([
+                ["Kitchen Cabinets", "/portfolio/?category=Kitchen%20Renovations"],
+                ["Bathroom Vanities", "/services"],
+                ["Closet Organizers", "/portfolio/?category=Custom%20Closets"],
+                ["Custom Cabinetry", "/portfolio/?category=Cabinet%20Refreshes"],
+                ["Countertops", "/portfolio/?category=Countertops"],
+                ["TV Console Builds", "/portfolio/?category=TV%20Consoles"],
+              ] as const).map(([n, to]) => (
                 <li key={n}>
-                  <Link href="/services" className="flex items-center justify-between rounded-sm border border-white/15 px-4 py-3 text-sm hover:border-[var(--gx-gold)] hover:text-[var(--gx-gold)]">
+                  <Link href={to} className="flex items-center justify-between rounded-sm border border-white/15 px-4 py-3 text-sm hover:border-[var(--gx-gold)] hover:text-[var(--gx-gold)]">
                     {n} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </li>

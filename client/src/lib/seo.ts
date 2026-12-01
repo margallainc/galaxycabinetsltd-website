@@ -49,7 +49,9 @@ function setMeta(selector: string, attr: string, value: string) {
   if (el) el.setAttribute(attr, value);
 }
 
-export function useSeo(path: string, opts?: { title?: string; noindex?: boolean }) {
+export function useSeo(rawPath: string, opts?: { title?: string; noindex?: boolean }) {
+  // The host serves /route/ with a trailing slash; normalise so the SEO lookup still matches.
+  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
   useEffect(() => {
     const page = PAGES.find((p) => p.path === path);
     const title = opts?.title ?? page?.title ?? SITE_NAME;
