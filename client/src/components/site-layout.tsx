@@ -139,6 +139,15 @@ export function SiteLayout({ children, testId }: { children: React.ReactNode; te
   useLayoutEffect(() => {
     if (window.location.hash) return;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    // Portfolio opened from a home category link: bring the filter bar and first results into view.
+    const hasCategory = new URLSearchParams(window.location.search).has("category");
+    if (hasCategory && location.replace(/\/+$/, "") === "/portfolio") {
+      const bar = document.querySelector('[data-testid="section-filters"]');
+      if (bar) {
+        const top = bar.getBoundingClientRect().top + window.scrollY - 16;
+        window.scrollTo({ top: Math.max(0, top), left: 0, behavior: "smooth" });
+      }
+    }
   }, [location]);
   return (
     <div className="gx min-h-dvh" data-testid={testId}>
