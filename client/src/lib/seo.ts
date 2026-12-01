@@ -27,16 +27,10 @@ export const PAGES: PageSeo[] = [
       "Kitchen cabinets, bathroom vanities, closet organizers, custom cabinetry, countertops and TV console builds for Calgary homeowners.",
   },
   {
-    path: "/quote",
-    title: "Request a Cabinet Quote in Calgary | Galaxy Cabinets Ltd.",
+    path: "/contact",
+    title: "Contact Galaxy Cabinets Ltd. | Calgary Cabinet Quotes",
     description:
       "Call or email Waqas Ali at Galaxy Cabinets Ltd. for a clear, no-obligation quote on kitchen cabinets, closets, countertops and TV consoles in Calgary, AB.",
-  },
-  {
-    path: "/contact",
-    title: "Contact Galaxy Cabinets Ltd. | Calgary, AB",
-    description:
-      "Call +1 (587) 703-1010 or email info@galaxycabinetsltd.com. Open Monday to Saturday, 8 AM to 5 PM. Serving Calgary, AB and surrounding areas.",
   },
   {
     path: "/privacy-policy",
