@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Menu, Phone, X } from "lucide-react";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useSeo } from "@/lib/seo";
 
 export const PHONE_DISPLAY = "+1 (587) 703-1010";
@@ -134,6 +134,12 @@ export function SiteFooter() {
 export function SiteLayout({ children, testId }: { children: React.ReactNode; testId: string }) {
   const [location] = useLocation();
   useSeo(location);
+  // Client-side navigation keeps the previous scroll offset (the html element uses smooth scrolling),
+  // so a link tapped far down the home page opened the next page part way down. Start each page at the top.
+  useLayoutEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [location]);
   return (
     <div className="gx min-h-dvh" data-testid={testId}>
       <SiteHeader />
