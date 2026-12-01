@@ -33,7 +33,10 @@ const ITEMS: Item[] = [
 ];
 
 export default function PortfolioPage() {
-  const [filter, setFilter] = useState<Filter>("All Projects");
+  const [filter, setFilter] = useState<Filter>(() => {
+    const c = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("category") : null;
+    return (FILTERS as readonly string[]).includes(c ?? "") ? (c as Filter) : "All Projects";
+  });
   const items = useMemo(
     () => (filter === "All Projects" ? ITEMS : ITEMS.filter((i) => i.category === filter)),
     [filter],
