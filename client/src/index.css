@@ -234,3 +234,8 @@
 @media (max-width: 1023px) {
   .gx-clip-hero, .gx-clip-hero-gold { clip-path: none; }
 }
+.gx-clip-contact-gold, .gx-clip-contact { clip-path: none; }
+@media (min-width: 1024px) {
+  .gx-clip-contact-gold { clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); }
+  .gx-clip-contact { clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); margin-left: 5px; }
+}

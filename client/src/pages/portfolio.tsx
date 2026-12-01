@@ -3,11 +3,11 @@ import { SiteLayout } from "@/components/site-layout";
 
 import imgBar from "@/assets/images/bar.webp";
 import imgClosets from "@/assets/images/closets.webp";
-import imgConsole from "@/assets/images/console.webp";
+import imgIsland from "@/assets/images/countertop_island.webp";
 import imgCountertops from "@/assets/images/countertops.webp";
 import imgFamilyRoom from "@/assets/images/family_roon.webp";
+import imgMediaWall from "@/assets/images/galaxy-hero-kitchen.webp";
 import imgKitchenCabinets from "@/assets/images/kitchen_cabinets.webp";
-import imgHero from "@/assets/images/galaxy-hero-kitchen.webp";
 
 const FILTERS = [
   "All Projects",
@@ -26,11 +26,10 @@ const ITEMS: Item[] = [
   { id: "k1", title: "Shaker kitchen with stainless appliances", category: "Kitchen Renovations", image: imgKitchenCabinets },
   { id: "k2", title: "Open shelving kitchen with marble island", category: "Kitchen Renovations", image: imgCountertops },
   { id: "c1", title: "Slat-wall bar cabinetry", category: "Cabinet Refreshes", image: imgBar },
-  { id: "t1", title: "Marble waterfall countertop", category: "Countertops", image: imgCountertops },
+  { id: "t1", title: "Marble waterfall countertop", category: "Countertops", image: imgIsland },
   { id: "cl1", title: "Built-in closet doors", category: "Custom Closets", image: imgClosets },
-  { id: "tv1", title: "Feature wall with built-in shelving", category: "TV Consoles", image: imgConsole },
+  { id: "tv1", title: "Slat-wall media wall with fireplace", category: "TV Consoles", image: imgMediaWall },
   { id: "tv2", title: "Slat-wall media console", category: "TV Consoles", image: imgFamilyRoom },
-  { id: "tv3", title: "Stone and wood TV wall", category: "TV Consoles", image: imgHero },
 ];
 
 export default function PortfolioPage() {
@@ -43,10 +42,11 @@ export default function PortfolioPage() {
   return (
     <SiteLayout testId="page-portfolio">
       <section
-        className="border-b border-white/10 bg-[radial-gradient(ellipse_at_80%_30%,rgba(212,160,36,0.25),transparent_55%)]"
+        className="border-b border-white/10 bg-black bg-cover bg-center"
+        style={{ backgroundImage: "url(/marble-gold.svg)" }}
         data-testid="section-portfolio-hero"
       >
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
           <h1 className="gx-heading text-4xl font-bold sm:text-5xl" data-testid="text-portfolio-title">
             Our <span className="text-[var(--gx-gold)]">Portfolio</span>
           </h1>
@@ -76,20 +76,22 @@ export default function PortfolioPage() {
             ))}
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="grid-portfolio">
-            {items.map((i) => (
-              <figure
-                key={i.id}
-                className="group relative overflow-hidden rounded-sm bg-black"
-                data-testid={`card-project-${i.id}`}
-              >
-                <img src={i.image} alt={i.title} loading="lazy" className="h-64 w-full object-cover transition group-hover:scale-105" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 text-sm text-white">
-                  <div className="font-semibold">{i.title}</div>
-                  <div className="text-xs text-[var(--gx-gold)]">{i.category}</div>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-12" data-testid="grid-portfolio">
+            {items.map((i, idx) => {
+              const all = filter === "All Projects";
+              const spans = ["lg:col-span-3", "lg:col-span-5", "lg:col-span-4", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3"];
+              const span = all ? spans[idx] ?? "lg:col-span-4" : "lg:col-span-4";
+              const height = all && idx >= 3 ? "h-56" : "h-64 lg:h-72";
+              return (
+                <figure key={i.id} className={`group relative overflow-hidden rounded-sm bg-black ${span}`} data-testid={`card-project-${i.id}`}>
+                  <img src={i.image} alt={i.title} loading="lazy" className={`${height} w-full object-cover transition group-hover:scale-105`} />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 text-sm text-white">
+                    <div className="font-semibold">{i.title}</div>
+                    <div className="text-xs text-[var(--gx-gold)]">{i.category}</div>
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </div>
       </main>

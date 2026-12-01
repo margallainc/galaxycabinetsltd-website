@@ -1,6 +1,6 @@
-import { ArrowRight, Phone, Hammer, Ruler, Wrench, ShieldCheck } from "lucide-react";
+import { ArrowRight, Phone, Hammer, Ruler, Wrench, ShieldCheck, ClipboardList } from "lucide-react";
 import { Link } from "wouter";
-import heroImage from "@/assets/images/countertops.webp";
+import heroImage from "@/assets/images/kitchen_cabinets.webp";
 import { GoldButton, PHONE_DISPLAY, PHONE_HREF, SiteLayout } from "@/components/site-layout";
 
 const FACTS = [
@@ -33,7 +33,7 @@ export default function HomePage() {
                 custom closets, and TV console builds, right here in Calgary, AB.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <GoldButton href="/quote" testId="button-hero-quote">
+                <GoldButton href="/contact" testId="button-hero-quote">
                   Request a quote <ArrowRight className="h-4 w-4" />
                 </GoldButton>
                 <Link
@@ -98,14 +98,15 @@ export default function HomePage() {
             </ul>
             <p className="mt-6 text-sm text-white/70">
               See recent work in our <Link href="/portfolio" className="text-[var(--gx-gold)] underline">portfolio</Link> or{" "}
-              <Link href="/quote" className="text-[var(--gx-gold)] underline">request a quote</Link>.
+              <Link href="/contact" className="text-[var(--gx-gold)] underline">request a quote</Link>.
             </p>
           </div>
         </section>
 
         <section className="bg-black" data-testid="section-scope">
           <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-6 sm:px-8">
-            <div className="text-xs font-bold uppercase tracking-wide text-[var(--gx-gold)]">Typical scope</div>
+            <ClipboardList className="h-9 w-9 shrink-0 text-[var(--gx-gold)]" strokeWidth={1.4} />
+            <div className="text-xs font-bold uppercase tracking-wide text-white">Typical scope</div>
             <div className="text-sm text-white/80" data-testid="text-hero-scope">
               Cabinet updates, counters, trim details, clean finish work
             </div>

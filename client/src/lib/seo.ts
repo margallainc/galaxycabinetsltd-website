@@ -27,16 +27,10 @@ export const PAGES: PageSeo[] = [
       "Kitchen cabinets, bathroom vanities, closet organizers, custom cabinetry, countertops and TV console builds for Calgary homeowners.",
   },
   {
-    path: "/quote",
-    title: "Request a Cabinet Quote in Calgary | Galaxy Cabinets Ltd.",
-    description:
-      "Tell us about your kitchen, closet or countertop project and get a clear, no-obligation quote from Galaxy Cabinets Ltd. in Calgary, AB.",
-  },
-  {
     path: "/contact",
-    title: "Contact Galaxy Cabinets Ltd. | Calgary, AB",
+    title: "Contact Galaxy Cabinets Ltd. | Calgary Cabinet Quotes",
     description:
-      "Call +1 (587) 703-1010 or email info@galaxycabinetsltd.com. Open Monday to Saturday, 8 AM to 5 PM. Serving Calgary, AB and surrounding areas.",
+      "Call or email Waqas Ali at Galaxy Cabinets Ltd. for a clear, no-obligation quote on kitchen cabinets, closets, countertops and TV consoles in Calgary, AB.",
   },
   {
     path: "/privacy-policy",
@@ -60,7 +54,8 @@ export function useSeo(path: string, opts?: { title?: string; noindex?: boolean 
     const page = PAGES.find((p) => p.path === path);
     const title = opts?.title ?? page?.title ?? SITE_NAME;
     const description = page?.description;
-    const url = SITE_URL + (path === "/" ? "/" : path);
+    // The static host 308-redirects /route to /route/, so canonical URLs use the trailing slash.
+    const url = SITE_URL + (path === "/" ? "/" : path + "/");
     document.title = title;
     if (description) {
       setMeta('meta[name="description"]', "content", description);
